@@ -6,6 +6,14 @@
 {{- $nvimArch := "x86_64" -}}
 {{- if eq .chezmoi.arch "arm64" }}{{ $nvimArch = "arm64" }}{{ end -}}
 
+{{- $tintyArch := "x86_64" -}}
+{{- if eq .chezmoi.arch "arm64" }}{{ $tintyArch = "aarch64" }}{{ end -}}
+
+{{- $tintyAsset := printf "tinty-%s-unknown-linux-gnu.tar.gz" $tintyArch -}}
+{{- if eq .chezmoi.os "darwin" }}
+{{-   $tintyAsset = printf "tinty-%s-apple-darwin.tar.gz" $tintyArch }}
+{{- end }}
+
 {{- if .nvim.enabled }}
 {{-   $url := .nvim.customUrl }}
 {{-   if eq .nvim.source "forgejo" }}
@@ -74,3 +82,26 @@ type = "archive-file"
 url = {{ gitHubLatestReleaseAssetURL "ajeetdsouza/zoxide" (printf "zoxide-*-%s-%s.tar.gz" (index $zoxideArch .chezmoi.arch) (index $zoxideOS .chezmoi.os)) | quote }}
 path = "zoxide"
 executable = true
+
+{{- if or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin") }}
+[".local/bin/tinty"]
+type = "archive-file"
+url = {{ gitHubLatestReleaseAssetURL "tinted-theming/tinty" $tintyAsset | quote }}
+path = "tinty"
+executable = true
+refreshPeriod = "168h"
+{{- end }}
+
+{{- if or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin") }}
+[".local/bin/wt"]
+type = "archive-file"
+url = {{ gitHubLatestReleaseAssetURL "timvw/wt" (printf "wt_*_%s_%s.tar.gz" .chezmoi.os .chezmoi.arch) | quote }}
+path = "wt"
+executable = true
+
+[".local/bin/ghq"]
+type = "archive-file"
+url = {{ gitHubLatestReleaseAssetURL "x-motemen/ghq" (printf "ghq_%s_%s.zip" .chezmoi.os .chezmoi.arch) | quote }}
+path = {{ printf "ghq_%s_%s/ghq" .chezmoi.os .chezmoi.arch | quote }}
+executable = true
+{{- end }}

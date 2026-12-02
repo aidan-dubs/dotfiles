@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+projects_root="$HOME/Projects"
+repo_root=$(git rev-parse --show-toplevel)
+
+case "$repo_root/" in
+    "$projects_root"/*) relative=${repo_root#"$projects_root"/} ;;
+    *) exit 0 ;;
+esac
+
+case "$relative" in
+    */*/*) ;;
+    *) exit 0 ;;
+esac
+
+provider=${relative%%/*}
+remaining=${relative#*/}
+owner=${remaining%%/*}
+
+for component in "$provider" "$owner"; do
+    case "$component" in
+        ""|"."|".."|*..*|*[!A-Za-z0-9._-]*)
+            printf 'Skipping Git config setup for unsupported path: %s\n' "$repo_root" >&2
+            exit 0
+            ;;
+    esac
+done
+
+provider_config="$projects_root/$provider/.gitconfig"
+owner_config="$projects_root/$provider/$owner/.gitconfig"
+projects_config="$projects_root/.gitconfig"
+
+mkdir -p "$projects_root/$provider/$owner"
+for config in "$projects_config" "$provider_config" "$owner_config"; do
+    if [ ! -e "$config" ]; then
+        : > "$config"
+    fi
+done
+
+git config --file "$projects_config" --replace-all \
+    "includeIf.gitdir:~/Projects/$provider/**.path" "$provider_config"
+git config --file "$projects_config" --replace-all \
+    "includeIf.gitdir:~/Projects/$provider/$owner/**.path" "$owner_config"

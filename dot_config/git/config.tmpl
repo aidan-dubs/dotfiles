@@ -14,11 +14,20 @@
     autoSetupRemote = true
 [core]
     editor = nvim
+    hooksPath = ~/.config/git/hooks
 [mergetool "nvim"]
     cmd = nvim -c \"DiffviewOpen\"
     trustExitCode = true
 [diff]
     tool = nvim
+[ghq]
+    root = ~/Projects
+[url "ssh://git@github.com/"]
+    insteadOf = https://github.com/
+    insteadOf = http://github.com/
+[includeIf "gitdir:~/Projects/**"]
+    path = config-aliases.inc
+    path = ~/Projects/.gitconfig
 [difftool "nvim"]
     cmd = nvim -c \"DiffviewOpen $LOCAL $REMOTE\"
 [http]
