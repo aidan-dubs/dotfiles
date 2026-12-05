@@ -1,5 +1,6 @@
 app-notifications = no-config-reload, clipboard-copy
 bell-features = no-title,border
+
 clipboard-read = allow
 clipboard-write = allow
 copy-on-select = both
@@ -19,7 +20,7 @@ palette-generate = true
 palette-harmonious = true
 quick-terminal-autohide = true
 shell-integration = none
-shell-integration-features = sudo, no-ssh-terminfo, no-ssh-env
+shell-integration-features = notitle, nocursor, sudo, no-ssh-terminfo, no-ssh-env
 split-inherit-working-directory = true
 tab-inherit-working-directory = false
 theme = light:tinted-light,dark:tinted-dark
