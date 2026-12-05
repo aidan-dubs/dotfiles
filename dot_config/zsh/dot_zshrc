@@ -105,7 +105,7 @@ export ZSH_COMPDUMP="$ZSH_COMPDUMP_DIR/zcompdump-${SHORT_HOST:-$(hostname)}-${ZS
 
 
 ZSH_THEME_TERM_TITLE_IDLE='%n@%m:%~'
-ZSH_THEME_TERM_TAB_TITLE_IDLE='%m %15<..<%~%<<'
+ZSH_THEME_TERM_TAB_TITLE_IDLE='%n@%m:%~'
 
 # tinty apply base16-ayu-light
 # tinty apply base16-ayu-mirage
