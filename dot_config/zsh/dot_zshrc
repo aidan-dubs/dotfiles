@@ -70,29 +70,27 @@ ZSH_CUSTOM="${XDG_CONFIG_HOME:-$HOME/.config}/oh-my-zsh"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
-    chezmoi
+    # chezmoi
     colored-man-pages
     dnf
     dotenv
-    firewalld
+    # firewalld
     fzf
     fzf-tab
-    gh
+    # gh
     git
     git-auto-fetch
-    golang
-    helm
-    kubectl
-    kubectx
-    minikube
-    podman
-    rclone
-    rsync
-    rust
+    # golang
+    # helm
+    # kubectl
+    # kubectx
+    # minikube
+    # podman
+    # rclone
+    # rsync
+    # rust
     systemd
-    tailscale
-    tmux
-    tmux
+    # tmux
     zoxide
     zsh-autosuggestions
     zsh-syntax-highlighting
